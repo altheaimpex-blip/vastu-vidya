@@ -1,26 +1,149 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-script: var(--font-alex-brush), cursive;
+  --font-allura: var(--font-allura), cursive;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --color-ivory: #faf7f2;
+  --color-vellum: #f2ece1;
+  --color-parchment: #e8dfce;
+  --color-obsidian: #131822;
+  --color-ink: #1c2331;
+  --color-graphite: #475263;
+  --color-muted: #6c7687;
+  --color-gold: #b68d40;
+  --color-gold-light: #d4b16a;
+  --color-gold-dark: #8a6520;
+  --color-crimson: #8c2323;
+  --color-whatsapp: #128c7e;
+  --color-whatsapp-bright: #1ebe66;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #b68d40;
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #b68d40;
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Editorial hairline paper grain & subtle drafting rule texture */
+.bg-archival-grid {
+  background-image:
+    linear-gradient(to right, rgba(182, 141, 64, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(182, 141, 64, 0.065) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-obsidian-grid {
+  background-color: #131822;
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(182, 141, 64, 0.14), transparent 45%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+}
+
+/* Mandala SVG stroke draw & shimmer animations */
+@keyframes drawSignature {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sheenSweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.animate-draw-signature {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: drawSignature 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 42%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.24),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-20deg);
+  transition: none;
+  pointer-events: none;
+}
+
+.btn-sheen:hover::after {
+  animation: sheenSweep 0.85s ease forwards;
+}
+
+.wa-pulse-ring {
+  animation: pulseRing 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-draw-signature {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .btn-sheen:hover::after,
+  .wa-pulse-ring {
+    animation: none;
+  }
 }
