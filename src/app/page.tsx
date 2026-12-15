@@ -57,7 +57,7 @@ export default function HomePage() {
                 </span>
               </div>
 
-              <h1 className="font-allura text-4xl sm:text-5xl lg:text-[54px] font-normal tracking-tight text-obsidian leading-[1.06]">
+              <h1 className="font-sans text-3xl sm:text-5xl lg:text-[50px] font-bold tracking-tight text-obsidian leading-[1.1]">
                 Creating Better Spaces{" "}
                 <span className="italic text-gold-dark font-medium">
                   Harmoniously,
@@ -137,13 +137,13 @@ export default function HomePage() {
                   href="/about"
                   className="group absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 rounded-2xl bg-white/95 backdrop-blur-md border border-white/60 p-4 sm:p-5 shadow-xl flex items-center gap-4 hover:bg-white transition-colors"
                 >
-                  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-gold bg-white overflow-hidden shrink-0 shadow-sm">
+                  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-gold bg-white overflow-hidden shrink-0 shadow-sm p-1.5 flex items-center justify-center">
                     <Image
-                      src={SITE_CONFIG.founder.photoPath}
-                      alt={`${SITE_CONFIG.founder.name} — ${SITE_CONFIG.founder.title}`}
+                      src="/images/vastuvidya-logo.png"
+                      alt="Vastu Vidya Logo"
                       width={80}
                       height={80}
-                      className="w-full h-full object-cover object-top"
+                      className="w-full h-full object-contain"
                     />
                   </div>
                   <div className="min-w-0 flex-1">
@@ -170,13 +170,31 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 6. INTERACTIVE VASTU MANDALA & 5 PILLARS BLUEPRINT EXPLORER */}
+      <section className="py-16 sm:py-22 bg-vellum/45 border-b border-parchment">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="max-w-2xl space-y-3">
+            <SectionEyebrow>Foundational Spatial Matrix</SectionEyebrow>
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-obsidian">
+              The 5 Pillars of Vastu Vidya
+            </h2>
+            <p className="text-graphite text-sm sm:text-base">
+              Select any numbered marker on the Vastu Purush Mandala blueprint
+              below to understand how classical elements, directional fields,
+              cosmic timing, and subtle energy channels align your space.
+            </p>
+          </div>
+          <VastuMandalaExplorer />
+        </div>
+      </section>
+
       {/* 2. CORE SERVICES BENTO GRID (6 Services from vastuvidya.maxsolz.in) */}
       <section id="services" className="py-16 sm:py-22 bg-ivory scroll-mt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl space-y-3">
               <SectionEyebrow>Our Services</SectionEyebrow>
-              <h2 className="font-allura text-3xl sm:text-4xl lg:text-5xl font-normal text-obsidian leading-tight">
+              <h2 className="font-sans text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-obsidian leading-tight">
                 Comprehensive Vastu Solutions for Every Space
               </h2>
             </div>
@@ -389,7 +407,7 @@ export default function HomePage() {
 
             <div className="lg:col-span-7 space-y-5">
               <SectionEyebrow>{PHILOSOPHY_INTRO.eyebrow}</SectionEyebrow>
-              <h2 className="font-allura text-3xl sm:text-4xl lg:text-5xl font-normal text-obsidian leading-tight">
+              <h2 className="font-sans text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-obsidian leading-tight">
                 {PHILOSOPHY_INTRO.heading}
               </h2>
 
@@ -432,23 +450,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. INTERACTIVE VASTU MANDALA & 5 PILLARS BLUEPRINT EXPLORER */}
-      <section className="py-16 sm:py-22 bg-vellum/45 border-b border-parchment">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="max-w-2xl space-y-3">
-            <SectionEyebrow>Foundational Spatial Matrix</SectionEyebrow>
-            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-obsidian">
-              Explore the 5 Pillars &amp; 5 Great Elements of Vastu Vidya
-            </h2>
-            <p className="text-graphite text-sm sm:text-base">
-              Select any numbered marker on the Vastu Purush Mandala blueprint
-              below to understand how classical elements, directional fields,
-              cosmic timing, and subtle energy channels align your space.
-            </p>
-          </div>
-          <VastuMandalaExplorer />
-        </div>
-      </section>
 
       {/* 7. PROJECTS ARCHIVE FEATURE + LATEST INSIGHTS / BLOG */}
       <section className="py-16 sm:py-22 bg-ivory border-b border-parchment">
