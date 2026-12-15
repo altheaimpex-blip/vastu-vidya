@@ -21,7 +21,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow={`Founder & Practice · Since ${SITE_CONFIG.founder.graduatedYear}`}
+        eyebrow={`Innovator & Practice · Since ${SITE_CONFIG.founder.graduatedYear}`}
         title={SITE_CONFIG.founder.name}
         subtitle={`${SITE_CONFIG.founder.title} — ${SITE_CONFIG.founder.experienceYears} years integrating modern architectural engineering with the classical science of Stapatya Veda.`}
         breadcrumbName="About"
@@ -43,7 +43,7 @@ export default function AboutPage() {
               <div className="w-48 h-48 mx-auto rounded-full border-4 border-gold/45 bg-ivory overflow-hidden shadow-md">
                 <Image
                   src={SITE_CONFIG.founder.photoPath}
-                  alt={`${SITE_CONFIG.founder.name} — Founder of Vastu Vidya`}
+                  alt={`${SITE_CONFIG.founder.name} — Innovator of Vastu Vidya`}
                   width={260}
                   height={260}
                   priority

@@ -25,7 +25,7 @@ export function WhatsAppIcon({ className = "w-4 h-4" }: { className?: string }) 
 }
 
 export function WhatsAppButton({
-  message = "Hello Architect Rahul Khode, I visited Vastu Vidya and would like to book a customized Vastu consultation.",
+  message = "Hello Ar. Rahul Khode, I visited Vastu Vidya and would like to book a customized Vastu consultation.",
   label = "Consult on WhatsApp",
   variant = "solid",
   className = "",

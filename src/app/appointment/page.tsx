@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AppointmentWizard } from "@/components/AppointmentWizard";
+import { FloorPlanGuide } from "@/components/FloorPlanGuide";
 import { PageHero } from "@/components/PageHero";
 import { WhatsAppButton } from "@/components/ModernButtons";
 import { SITE_CONFIG } from "@/data/site";
@@ -26,6 +27,7 @@ export default function AppointmentPage() {
 
       <section className="bg-ivory py-14 sm:py-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <FloorPlanGuide />
           <AppointmentWizard />
         </div>
       </section>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,6 +7,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { BLOG_POSTS, getBlogBySlug } from "@/data/blogs";
 import { SITE_CONFIG } from "@/data/site";
 import { InkButton, WhatsAppButton } from "@/components/ModernButtons";
+import { ReadingProgressBar } from "@/components/ReadingProgressBar";
 
 export async function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({ slug: post.slug }));
@@ -37,7 +39,25 @@ export async function generateMetadata({
   };
 }
 
-export default async function BlogDetailPage({
+export default function BlogDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <div className="bg-ivory py-24 text-center text-sm text-muted">
+          Loading article...
+        </div>
+      }
+    >
+      <BlogArticleContent params={params} />
+    </Suspense>
+  );
+}
+
+async function BlogArticleContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -53,6 +73,7 @@ export default async function BlogDetailPage({
 
   return (
     <article className="bg-ivory py-14 sm:py-20">
+      <ReadingProgressBar />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-8 flex items-center justify-between gap-4">
           <Link

@@ -3,9 +3,9 @@ export const SITE_CONFIG = {
   shortBrand: "VASTU VIDYA",
   tagline: "Architectural Vastu Shastra & Spatial Harmony",
   founder: {
-    name: "Architect Rahul Khode",
+    name: "Ar. Rahul Khode",
     shortName: "Ar. Rahul Khode",
-    title: "Founder & Principal Vastu Architect",
+    title: "Innovator & Principal Vastu Architect",
     graduatedYear: 2004,
     experienceYears: "22+",
     photoPath: "/images/rahul-khode.jpg",

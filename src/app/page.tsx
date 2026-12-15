@@ -28,6 +28,8 @@ import {
   WhatsAppButton,
 } from "@/components/ModernButtons";
 import { VastuMandalaExplorer } from "@/components/VastuMandalaExplorer";
+import { VastuCompassExplorer } from "@/components/VastuCompassExplorer";
+import { ScrollReveal } from "@/components/ScrollReveal";
 
 const SERVICE_ICONS = [
   Sparkles,
@@ -57,12 +59,14 @@ export default function HomePage() {
                 </span>
               </div>
 
-              <h1 className="font-sans text-3xl sm:text-5xl lg:text-[50px] font-bold tracking-tight text-obsidian leading-[1.1]">
-                Creating Better Spaces{" "}
-                <span className="italic text-gold-dark font-medium">
-                  Harmoniously,
-                </span>{" "}
-                Prosperously &amp; Positively.
+              <h1 className="font-sans tracking-tight text-obsidian">
+                <span className="block text-xl sm:text-2xl font-semibold text-graphite mb-2">
+                  Creating Better Spaces
+                </span>
+                <span className="block text-3xl sm:text-4xl lg:text-[42px] font-bold leading-[1.15]">
+                  <span className="text-[#E86A1E]">Harmoniously,</span>{" "}
+                  <span>Prosperously &amp; Positively.</span>
+                </span>
               </h1>
 
               <p className="text-base sm:text-lg text-graphite leading-relaxed max-w-xl">
@@ -148,7 +152,7 @@ export default function HomePage() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-dark">
-                      Founder &amp; Principal Vastu Architect
+                      Innovator &amp; Principal Vastu Architect
                     </div>
                     <div className="font-serif text-lg sm:text-xl font-semibold text-obsidian truncate">
                       {SITE_CONFIG.founder.name}
@@ -316,7 +320,26 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. METRICS & RECORD BAR */}
+      {/* 3B. INTERACTIVE 8-DIRECTION VASTU COMPASS */}
+      <section className="py-16 sm:py-22 bg-vellum/45 border-b border-parchment">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <ScrollReveal>
+            <div className="max-w-2xl space-y-3">
+              <SectionEyebrow>8-Direction Spatial Compass</SectionEyebrow>
+              <h2 className="font-sans text-3xl sm:text-4xl font-bold tracking-tight text-obsidian">
+                Explore the 8 Directions &amp; Energy Zones
+              </h2>
+              <p className="text-graphite text-sm sm:text-base">
+                Select any direction on the Vastu compass below to see its
+                governing element, spatial energy, and ideal room placement.
+              </p>
+            </div>
+          </ScrollReveal>
+          <ScrollReveal>
+            <VastuCompassExplorer />
+          </ScrollReveal>
+        </div>
+      </section>
       <section className="bg-obsidian text-ivory border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
@@ -377,10 +400,10 @@ export default function HomePage() {
               <div className="rounded-2xl overflow-hidden border border-parchment shadow-md bg-ivory">
                 <Image
                   src={SITE_CONFIG.founder.photoPath}
-                  alt={`${SITE_CONFIG.founder.name} — Founder of Vastu Vidya`}
+                  alt={`${SITE_CONFIG.founder.name} — Innovator of Vastu Vidya`}
                   width={640}
-                  height={640}
-                  className="w-full h-80 object-cover object-top"
+                  height={853}
+                  className="w-full aspect-[3/4] max-h-[480px] object-cover object-[center_15%]"
                 />
               </div>
               <div className="grid grid-cols-2 gap-4">

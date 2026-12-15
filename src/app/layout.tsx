@@ -55,10 +55,10 @@ export const metadata: Metadata = {
     template: "%s | Vastu Vidya",
   },
   description:
-    "Vastu Vidya, founded by Architect Rahul Khode in Nagpur (Est. 2004), integrates classical Vastu Shastra with architectural planning, land selection, and customized spatial solutions.",
+    "Vastu Vidya, led by Ar. Rahul Khode in Nagpur (Est. 2004), integrates classical Vastu Shastra with architectural planning, land selection, and customized spatial solutions.",
   keywords: [
     "Vastu Vidya",
-    "Architect Rahul Khode",
+    "Ar. Rahul Khode",
     "Vastu Shastra Consultant Nagpur",
     "Architectural Vastu",
     "Holistic Vastu Counselling",
@@ -74,13 +74,13 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.brandName,
     title: "Vastu Vidya | Architectural Vastu Consulting by Ar. Rahul Khode",
     description:
-      "Integrating classical Vastu Shastra with modern architectural precision. Founded by Architect Rahul Khode (22+ years experience, Nagpur).",
+      "Integrating classical Vastu Shastra with modern architectural precision. Led by Ar. Rahul Khode (22+ years experience, Nagpur).",
     images: [
       {
         url: "/images/rahul-khode.jpg",
         width: 640,
         height: 640,
-        alt: "Architect Rahul Khode — Founder of Vastu Vidya",
+        alt: "Ar. Rahul Khode — Innovator of Vastu Vidya",
       },
     ],
   },
@@ -107,7 +107,7 @@ export default function RootLayout({
     "@type": "ProfessionalService",
     name: SITE_CONFIG.brandName,
     description:
-      "Architectural Vastu Shastra consultancy founded by Architect Rahul Khode, offering holistic counselling, land selection, master planning, and remedial solutions.",
+      "Architectural Vastu Shastra consultancy led by Ar. Rahul Khode, offering holistic counselling, land selection, master planning, and remedial solutions.",
     founder: {
       "@type": "Person",
       name: SITE_CONFIG.founder.name,
